@@ -1,0 +1,15 @@
+# Environment
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Data
+*.db
+chroma_store/
+
+# OS
+.DS_Store

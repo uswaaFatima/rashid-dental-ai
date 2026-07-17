@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rashid Dental Clinic — Website Demo</title>
+<link rel="stylesheet" href="widget.css" />
+</head>
+<body>
+  <!-- This represents the clinic's website; the widget below is what gets embedded -->
+  <header class="site-header">
+    <h1>Rashid Dental Clinic</h1>
+    <p>Demo website — chatbot widget shown in the bottom-right corner</p>
+  </header>
+
+  <main class="site-content">
+    <p>This page simulates the clinic website. Click the chat bubble to talk to the AI assistant.</p>
+  </main>
+
+  <!-- ===== Chat Widget ===== -->
+  <div id="rdc-chat-widget">
+    <button id="rdc-chat-toggle" aria-label="Open chat">💬</button>
+
+    <div id="rdc-chat-panel" class="rdc-hidden">
+      <div class="rdc-chat-header">
+        <span>Rashid Dental Assistant</span>
+        <button id="rdc-chat-close" aria-label="Close chat">✕</button>
+      </div>
+
+      <div id="rdc-chat-messages"></div>
+
+      <div id="rdc-suggested-questions"></div>
+
+      <form id="rdc-chat-form">
+        <input
+          id="rdc-chat-input"
+          type="text"
+          maxlength="1000"
+          placeholder="Ask about services, hours, appointments..."
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+
+      <div id="rdc-appointment-panel" class="rdc-hidden">
+        <h4>Request an Appointment</h4>
+        <input id="rdc-apt-name" placeholder="Full name" maxlength="100" />
+        <input id="rdc-apt-phone" placeholder="Phone number" maxlength="20" />
+        <input id="rdc-apt-service" placeholder="Service (e.g. Cleaning)" maxlength="200" />
+        <input id="rdc-apt-date" placeholder="Preferred date" maxlength="50" />
+        <input id="rdc-apt-time" placeholder="Preferred time (optional)" maxlength="50" />
+        <button id="rdc-apt-submit">Submit Request</button>
+        <button id="rdc-apt-cancel" class="rdc-secondary">Cancel</button>
+      </div>
+
+      <button id="rdc-book-btn">📅 Book an appointment</button>
+      <div class="rdc-handoff">
+        Need a human? Call the clinic directly at
+        <strong id="rdc-clinic-phone">+92-300-0000000</strong>
+      </div>
+    </div>
+  </div>
+
+  <script src="widget.js"></script>
+</body>
+</html>
