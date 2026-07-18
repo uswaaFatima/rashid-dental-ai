@@ -3,60 +3,178 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rashid Dental Clinic — Website Demo</title>
+<title>Rashid Dental Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="widget.css" />
 </head>
 <body>
-  <!-- This represents the clinic's website; the widget below is what gets embedded -->
-  <header class="site-header">
-    <h1>Rashid Dental Clinic</h1>
-    <p>Demo website — chatbot widget shown in the bottom-right corner</p>
-  </header>
 
-  <main class="site-content">
-    <p>This page simulates the clinic website. Click the chat bubble to talk to the AI assistant.</p>
-  </main>
+  <!-- ===== Landing page (what the clinic website looks like) ===== -->
+  <div class="rdc-landing">
+
+    <header class="rdc-landing-header">
+      <div class="rdc-logo">
+        <svg viewBox="0 0 40 40" class="rdc-logo-icon" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path class="rdc-tooth-mark" d="M20 11c-2.6 0-4.6 1.7-4.6 4.4 0 1.9.6 3 .9 5 .3 2 .3 5.1 1.6 5.1.9 0 .8-2.6 2.1-2.6s1.2 2.6 2.1 2.6c1.3 0 1.3-3.1 1.6-5.1.3-2 .9-3.1.9-5C24.6 12.7 22.6 11 20 11z" fill="currentColor"/>
+        </svg>
+        <div class="rdc-logo-text">
+          <span class="rdc-logo-name">RASHID</span>
+          <span class="rdc-logo-sub">DENTAL CLINIC</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="rdc-hero">
+      <div class="rdc-leaves" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><path d="M10 90 Q40 40 100 10 Q80 50 60 60 Q80 60 90 50 Q60 90 10 90Z" fill="currentColor"/></svg>
+      </div>
+
+      <div class="rdc-tooth-stage" aria-hidden="true">
+        <div class="rdc-orb">
+          <div class="rdc-ring rdc-ring-a"></div>
+          <div class="rdc-ring rdc-ring-b"></div>
+          <svg class="rdc-tooth-hero" viewBox="0 0 100 110">
+            <path d="M50 8c-11 0-19 6-22 15-2.5 7.5.5 12 2 20 1.8 9.5.5 22 7 30 3.6 4.5 6-6 10-6s6.4 10.5 10 6c6.5-8 5.2-20.5 7-30 1.5-8 4.5-12.5 2-20-3-9-11-15-22-15Z" fill="url(#toothGrad)"/>
+            <defs>
+              <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#eef7f0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="rdc-sparkle rdc-sparkle-1">✦</span>
+          <span class="rdc-sparkle rdc-sparkle-2">✦</span>
+          <span class="rdc-sparkle rdc-sparkle-3">✦</span>
+        </div>
+      </div>
+
+      <p class="rdc-eyebrow">Welcome to</p>
+      <h1 class="rdc-headline">RASHID DENTAL CLINIC</h1>
+      <div class="rdc-divider"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3c-4 3-4 15 0 18 4-3 4-15 0-18Z" fill="currentColor"/></svg></div>
+      <p class="rdc-tagline">Your Smile, Our Priority</p>
+      <p class="rdc-subtext">AI Assistant for all your dental care information</p>
+
+      <div class="rdc-feature-cards">
+        <button class="rdc-feature-card" data-action="book">
+          <span class="rdc-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="3.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 14.6v1.6l1 .8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </span>
+          <span>Book<br/>Appointments</span>
+        </button>
+        <button class="rdc-feature-card" data-action="services">
+          <span class="rdc-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 4c-3 0-5 2-5 5 0 2 .7 3 1 4.5.5 2.3.1 5.5 1.8 5.5 1 0 .9-2.6 2.2-2.6s1.2 2.6 2.2 2.6c1.7 0 1.3-3.2 1.8-5.5.3-1.5 1-2.5 1-4.5 0-3-2-5-5-5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Dental<br/>Services</span>
+        </button>
+        <button class="rdc-feature-card" data-action="chat">
+          <span class="rdc-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.3-3.6A7.96 7.96 0 0 1 4 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Get<br/>Answers</span>
+        </button>
+      </div>
+    </main>
+
+    <div class="rdc-wave" aria-hidden="true">
+      <svg viewBox="0 0 500 60" preserveAspectRatio="none"><path d="M0 30 Q125 60 250 30 T500 30 V60 H0Z" fill="currentColor"/></svg>
+      <p class="rdc-footer-text">© 2026 Rashid Dental Clinic. All rights reserved.</p>
+    </div>
+  </div>
 
   <!-- ===== Chat Widget ===== -->
   <div id="rdc-chat-widget">
-    <button id="rdc-chat-toggle" aria-label="Open chat">💬</button>
+    <button id="rdc-chat-toggle" aria-label="Open chat">
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.3-3.6A7.96 7.96 0 0 1 4 12Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
 
     <div id="rdc-chat-panel" class="rdc-hidden">
       <div class="rdc-chat-header">
-        <span>Rashid Dental Assistant</span>
-        <button id="rdc-chat-close" aria-label="Close chat">✕</button>
+        <div class="rdc-header-brand">
+          <svg viewBox="0 0 40 40" class="rdc-logo-icon" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M20 11c-2.6 0-4.6 1.7-4.6 4.4 0 1.9.6 3 .9 5 .3 2 .3 5.1 1.6 5.1.9 0 .8-2.6 2.1-2.6s1.2 2.6 2.1 2.6c1.3 0 1.3-3.1 1.6-5.1.3-2 .9-3.1.9-5C24.6 12.7 22.6 11 20 11z" fill="currentColor"/>
+          </svg>
+          <div class="rdc-header-text">
+            <span class="rdc-header-name">RASHID <small>DENTAL CLINIC</small></span>
+            <span class="rdc-header-tag">AI Assistant</span>
+          </div>
+        </div>
+        <div class="rdc-header-actions">
+          <button id="rdc-chat-minimize" aria-label="Minimize chat">–</button>
+          <button id="rdc-chat-close" aria-label="Close chat">✕</button>
+        </div>
       </div>
 
-      <div id="rdc-chat-messages"></div>
+      <div id="rdc-chat-body">
+        <div id="rdc-chat-messages"></div>
 
-      <div id="rdc-suggested-questions"></div>
+        <div id="rdc-quick-actions">
+          <p class="rdc-quick-label">You can ask me about:</p>
+          <div class="rdc-quick-grid">
+            <button class="rdc-quick-btn" data-question="What services do you offer?">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 4c-3 0-5 2-5 5 0 2 .7 3 1 4.5.5 2.3.1 5.5 1.8 5.5 1 0 .9-2.6 2.2-2.6s1.2 2.6 2.2 2.6c1.7 0 1.3-3.2 1.8-5.5.3-1.5 1-2.5 1-4.5 0-3-2-5-5-5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+              Our Services
+            </button>
+            <button class="rdc-quick-btn" data-question="Where is the clinic located?">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.6 7-11.5A7 7 0 0 0 5 9.5C5 14.4 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+              Clinic Location
+            </button>
+            <button class="rdc-quick-btn" data-question="What are your opening hours?">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              Clinic Timings
+            </button>
+            <button class="rdc-quick-btn" data-question="What are your fees and payment options?">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v9M9.5 15c0 1.1 1.1 2 2.5 2s2.5-.7 2.5-1.8c0-2.4-5-1-5-3.4 0-1.1 1.1-1.8 2.5-1.8s2.5.9 2.5 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+              Fees &amp; Payments
+            </button>
+            <button class="rdc-quick-btn" data-action="book">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              Book Appointment
+            </button>
+            <button class="rdc-quick-btn" data-question="What should I do in a dental emergency?">
+              <span class="rdc-quick-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16" r="0.9" fill="currentColor"/></svg></span>
+              Emergency Info
+            </button>
+          </div>
+        </div>
+
+        <div id="rdc-appointment-panel" class="rdc-hidden">
+          <h4>Request an Appointment</h4>
+          <input id="rdc-apt-name" placeholder="Full name" maxlength="100" />
+          <input id="rdc-apt-phone" placeholder="Phone number" maxlength="20" />
+          <input id="rdc-apt-service" placeholder="Service (e.g. Cleaning)" maxlength="200" />
+          <input id="rdc-apt-date" placeholder="Preferred date" maxlength="50" />
+          <input id="rdc-apt-time" placeholder="Preferred time (optional)" maxlength="50" />
+          <div class="rdc-apt-btn-row">
+            <button id="rdc-apt-submit">Submit Request</button>
+            <button id="rdc-apt-cancel" class="rdc-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="rdc-scroll-bottom" aria-label="Scroll to latest message">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
 
       <form id="rdc-chat-form">
         <input
           id="rdc-chat-input"
           type="text"
           maxlength="1000"
-          placeholder="Ask about services, hours, appointments..."
+          placeholder="Type your message..."
           autocomplete="off"
         />
-        <button type="submit">Send</button>
+        <button type="submit" id="rdc-send-btn" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 11l18-7-7 18-2.5-7L3 11Z" fill="white"/></svg>
+        </button>
       </form>
 
-      <div id="rdc-appointment-panel" class="rdc-hidden">
-        <h4>Request an Appointment</h4>
-        <input id="rdc-apt-name" placeholder="Full name" maxlength="100" />
-        <input id="rdc-apt-phone" placeholder="Phone number" maxlength="20" />
-        <input id="rdc-apt-service" placeholder="Service (e.g. Cleaning)" maxlength="200" />
-        <input id="rdc-apt-date" placeholder="Preferred date" maxlength="50" />
-        <input id="rdc-apt-time" placeholder="Preferred time (optional)" maxlength="50" />
-        <button id="rdc-apt-submit">Submit Request</button>
-        <button id="rdc-apt-cancel" class="rdc-secondary">Cancel</button>
-      </div>
-
-      <button id="rdc-book-btn">📅 Book an appointment</button>
-      <div class="rdc-handoff">
-        Need a human? Call the clinic directly at
-        <strong id="rdc-clinic-phone">+92-300-0000000</strong>
+      <div class="rdc-footer-row">
+        <span>Powered by AI • Rashid Dental Clinic</span>
       </div>
     </div>
   </div>

@@ -12,9 +12,20 @@ const sessionId = (() => {
 
 const el = (id) => document.getElementById(id);
 const messagesEl = el("rdc-chat-messages");
-const suggestedEl = el("rdc-suggested-questions");
+const bodyEl = el("rdc-chat-body");
+
+function timeNow() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function scrollToBottom() {
+  bodyEl.scrollTop = bodyEl.scrollHeight;
+}
 
 function addMessage(text, sender, sources = [], isSafety = false) {
+  const row = document.createElement("div");
+  row.className = `rdc-msg-row ${sender}`;
+
   const msg = document.createElement("div");
   msg.className = `rdc-msg ${sender}${isSafety ? " safety" : ""}`;
   msg.textContent = text;
@@ -22,24 +33,20 @@ function addMessage(text, sender, sources = [], isSafety = false) {
   if (sources && sources.length > 0) {
     const src = document.createElement("div");
     src.className = "rdc-sources";
-    src.textContent =
-      "Source: " + sources.map((s) => `${s.source_file} — ${s.heading}`).join("; ");
+    src.innerHTML =
+      "<b>Sources:</b> " +
+      sources.map((s) => `${s.source_file}`).join(", ");
     msg.appendChild(src);
   }
 
-  messagesEl.appendChild(msg);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
-}
+  const stamp = document.createElement("div");
+  stamp.className = "rdc-timestamp";
+  stamp.textContent = timeNow();
 
-function renderSuggestions(questions) {
-  suggestedEl.innerHTML = "";
-  (questions || []).forEach((q) => {
-    const chip = document.createElement("button");
-    chip.className = "rdc-chip";
-    chip.textContent = q;
-    chip.onclick = () => sendMessage(q);
-    suggestedEl.appendChild(chip);
-  });
+  row.appendChild(msg);
+  row.appendChild(stamp);
+  messagesEl.appendChild(row);
+  scrollToBottom();
 }
 
 async function sendMessage(text) {
@@ -61,7 +68,6 @@ async function sendMessage(text) {
 
     const data = await res.json();
     addMessage(data.reply, "bot", data.sources, data.is_safety_override);
-    renderSuggestions(data.suggested_questions);
   } catch (err) {
     addMessage(
       "I'm having trouble connecting right now. Please try again shortly.",
@@ -72,36 +78,74 @@ async function sendMessage(text) {
   }
 }
 
-// ===== Toggle open/close =====
-el("rdc-chat-toggle").onclick = () => {
+function showWelcome() {
+  const row = document.createElement("div");
+  row.className = "rdc-msg-row bot";
+  const msg = document.createElement("div");
+  msg.className = "rdc-msg bot welcome";
+  msg.innerHTML =
+    '<span class="rdc-welcome-icon">✦</span>Welcome!' +
+    "<strong>I'm Rashid Dental AI Assistant.</strong>" +
+    "How can I help you today?";
+  const stamp = document.createElement("div");
+  stamp.className = "rdc-timestamp";
+  stamp.textContent = timeNow();
+  row.appendChild(msg);
+  row.appendChild(stamp);
+  messagesEl.appendChild(row);
+}
+
+function openChat() {
   el("rdc-chat-panel").classList.remove("rdc-hidden");
   if (!messagesEl.hasChildNodes()) {
-    addMessage(
-      "Hi! I'm the AI assistant for Rashid Dental Clinic. I can help with " +
-        "services, hours, location, and booking appointments. How can I help?",
-      "bot"
-    );
-    renderSuggestions([
-      "What services do you offer?",
-      "What are your opening hours?",
-      "How do I book an appointment?",
-    ]);
+    showWelcome();
   }
-};
+  scrollToBottom();
+}
+
+// ===== Landing page feature cards -> open chat =====
+document.querySelectorAll(".rdc-feature-card").forEach((card) => {
+  card.onclick = () => {
+    openChat();
+    const action = card.dataset.action;
+    if (action === "book") {
+      el("rdc-appointment-panel").classList.remove("rdc-hidden");
+      el("rdc-quick-actions").classList.add("rdc-hidden");
+    }
+  };
+});
+
+// ===== Toggle open/close/minimize =====
+el("rdc-chat-toggle").onclick = openChat;
 el("rdc-chat-close").onclick = () => el("rdc-chat-panel").classList.add("rdc-hidden");
+el("rdc-chat-minimize").onclick = () => el("rdc-chat-panel").classList.add("rdc-hidden");
+
+el("rdc-scroll-bottom").onclick = scrollToBottom;
+
+// ===== Quick action buttons =====
+document.querySelectorAll(".rdc-quick-btn").forEach((btn) => {
+  btn.onclick = () => {
+    if (btn.dataset.action === "book") {
+      el("rdc-appointment-panel").classList.remove("rdc-hidden");
+      el("rdc-quick-actions").classList.add("rdc-hidden");
+    } else if (btn.dataset.question) {
+      sendMessage(btn.dataset.question);
+      el("rdc-quick-actions").classList.add("rdc-hidden");
+    }
+  };
+});
 
 // ===== Chat form =====
 el("rdc-chat-form").onsubmit = (e) => {
   e.preventDefault();
   sendMessage(el("rdc-chat-input").value);
+  el("rdc-quick-actions").classList.add("rdc-hidden");
 };
 
 // ===== Appointment booking =====
-el("rdc-book-btn").onclick = () => {
-  el("rdc-appointment-panel").classList.remove("rdc-hidden");
-};
 el("rdc-apt-cancel").onclick = () => {
   el("rdc-appointment-panel").classList.add("rdc-hidden");
+  el("rdc-quick-actions").classList.remove("rdc-hidden");
 };
 
 el("rdc-apt-submit").onclick = async () => {
